@@ -471,11 +471,12 @@
 <script>
 document.documentElement.classList.add('js');
 
-/* ====== NUMÉRO WHATSAPP — à configurer ====== */
-const WA_NUMBER = '22500000000'; /* ← REMPLACER par le vrai numéro (format international sans +) */
+/* ====== NUMÉRO WHATSAPP ====== */
+const WA_NUMBER = '33745074643'; /* +33 7 45 07 46 43 */
+const WA_DISPLAY = '+33 7 45 07 46 43';
 const WA_TEXT = encodeURIComponent("Bonjour Devlemonde ! Je souhaite commander une vidéo publicitaire.");
 document.querySelectorAll('[data-wa]').forEach(a=>{ if(a.tagName==='A'){ a.href = `https://wa.me/${WA_NUMBER}?text=${WA_TEXT}`; a.target='_blank'; a.rel='noopener'; }});
-document.querySelectorAll('[data-wa-num]').forEach(el=>{ el.textContent = '+'+WA_NUMBER; });
+document.querySelectorAll('[data-wa-num]').forEach(el=>{ el.textContent = WA_DISPLAY; });
 
 const io = new IntersectionObserver((es)=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}},{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
